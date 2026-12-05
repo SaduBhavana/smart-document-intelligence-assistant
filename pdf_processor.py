@@ -8,7 +8,8 @@ def pdf_process(filename):
     for page in file:
         text+=page.get_text().strip()+"\n"
     file.close()
-    return text
+    return chunks(text)
+
 
 def chunks(text):
     sentences=text.split(".")
@@ -20,6 +21,6 @@ def chunks(text):
     overlap = 1
     step = chunk_size - overlap
     for i in range(0,len(clean_sentences),step):
-        chunk.append(clean_sentences[i:i+chunk_size])
+        chunk.append(" ".join(clean_sentences[i:i+chunk_size]))
     return chunk
 

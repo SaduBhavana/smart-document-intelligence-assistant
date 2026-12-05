@@ -6,3 +6,4 @@ def document_processor(filename):
         raise ValueError("Document is empty")
 
     return content
+
